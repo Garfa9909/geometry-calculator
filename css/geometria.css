@@ -1,0 +1,272 @@
+*
+{
+  box-sizing: border-box;
+  font-family: '', monospace;
+}
+
+html
+{
+  background-color: #8b9a84;
+  color: #f4f4f4;
+  overflow-x: hidden;
+}
+
+body
+{
+  margin: 0;
+  padding: 3.5vh 2.5vw 8vh;
+  min-height: 100vh;
+  background-color: #8b9a84;
+  background-image:
+    linear-gradient(rgba(40, 50, 35, 0.18) 0.15vh, transparent 0.15vh),
+    linear-gradient(90deg, rgba(40, 50, 35, 0.18) 0.15vh, transparent 0.15vh);
+  background-size: 2.5vh 2.5vh;
+}
+
+#menu
+{
+  max-width: 88vw;
+  margin: 0 auto 3.5vh;
+  padding: 1.5vh 1.5vw;
+  display: flex;
+  gap: 1.2vw;
+  background-color: #1f1f1f;
+  border: 0.35vh solid #111111;
+  border-bottom: 0.5vh solid #f0c419;
+  box-shadow: 0 0.6vh 0 rgba(0, 0, 0, 0.45);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+#menu button
+{
+  flex: 1;
+  padding: 1.6vh 1.5vw;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: #f5f5f5;
+  color: #1a1a1a;
+  border: 0.25vh solid #111111;
+  box-shadow: 0.35vh 0.35vh 0 #111111;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+#menu button:active
+{
+  transform: translate(0.2vh, 0.2vh);
+  box-shadow: 0.15vh 0.15vh 0 #111111;
+}
+
+#calcular,
+#clasificar
+{
+  max-width: 88vw;
+  margin: 0 auto;
+}
+
+#calcular > div,
+#clasificar
+{
+  background-color: #212121;
+  border: 0.35vh solid #111111;
+  border-left: 0.7vw solid #f0c419;
+  box-shadow: 0.7vh 0.7vh 0 rgba(0, 0, 0, 0.45);
+  padding: 3.5vh 3vw;
+  margin-bottom: 4vh;
+}
+
+h1
+{
+  margin: 0 0 2.8vh;
+  padding: 1vh 1.2vw;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: #f4f4f4;
+  color: #1a1a1a;
+  border: 0.25vh solid #111111;
+  border-left: 0.7vw solid #f0c419;
+}
+
+.inputs
+{
+  margin: 2.2vh 0 2.8vh;
+  font-size: 1.05rem;
+  line-height: 2.1;
+  color: #f0f0f0;
+}
+
+.inputs p
+{
+  margin: 2vh 0;
+}
+
+input
+{
+  width: 4.5vw;
+  min-width: 6vh;
+  padding: 0.8vh 0.6vw;
+  margin: 0 0.4vw;
+  background-color: #ffffff;
+  color: #111111;
+  border: 0.25vh solid #111111;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  outline: none;
+}
+
+input:focus
+{
+  background-color: #fff8d6;
+  border-color: #f0c419;
+}
+
+button
+{
+  margin-top: 1vh;
+  padding: 1.3vh 2.2vw;
+  background-color: #f5f5f5;
+  color: #111111;
+  border: 0.25vh solid #111111;
+  box-shadow: 0.45vh 0.45vh 0 #111111;
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.15s ease;
+}
+
+button:hover
+{
+  background-color: #f0c419;
+  color: #111111;
+}
+
+button:active
+{
+  transform: translate(0.2vh, 0.2vh);
+  box-shadow: 0.2vh 0.2vh 0 #111111;
+}
+
+.out
+{
+  display: none;
+  margin-top: 3.5vh;
+  padding: 2.5vh 2vw;
+  background-color: #141414;
+  border: 0.25vh solid #f0c419;
+  box-shadow: inset 0 0 0 0.25vh #2e2e2e;
+}
+
+.matriz
+{
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6vw;
+  margin: 3.2vh 0;
+  font-size: 9rem;
+  font-weight: 100;
+  color: #f0c419;
+  overflow-x: auto;
+}
+
+.operacion
+{
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  padding: 0 0.3vw;
+  white-space: nowrap;
+}
+
+.tabla_matriz
+{
+  display: inline-table;
+  border-collapse: separate;
+  border-spacing: 0.4vw;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #111111;
+  vertical-align: middle;
+}
+
+.tabla_matriz td
+{
+  text-align: center;
+  padding: 0.5vh 0.5vw;
+  min-width: 2.5vw;
+  background-color: #f4f4f4;
+  border: 0.25vh solid #111111;
+}
+
+.tabla_matriz input
+{
+  width: 3.2vw;
+  min-width: 4.5vh;
+  padding: 0.5vh 0.3vw;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+#cl_out
+{
+  margin-top: 3.5vh;
+  padding: 2.2vh 2vw;
+  min-height: 7vh;
+  background-color: #141414;
+  border: 0.25vh solid #f0c419;
+  color: #f5f5f5;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px)
+{
+  body
+  {
+    padding: 2vh 3vw 6vh;
+  }
+
+  #menu,
+  #calcular,
+  #clasificar
+  {
+    max-width: 94vw;
+  }
+
+  #menu
+  {
+    flex-direction: column;
+    gap: 1.2vh;
+  }
+
+  #calcular > div,
+  #clasificar
+  {
+    padding: 2.5vh 4vw;
+  }
+
+  input,
+  .tabla_matriz input
+  {
+    width: 11vw;
+    min-width: 5vh;
+    padding: 0.6vh 0.8vw;
+    font-size: 0.9rem;
+  }
+
+  .matriz
+  {
+    flex-wrap: wrap;
+    font-size: 2.6rem;
+    justify-content: center;
+  }
+}

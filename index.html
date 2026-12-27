@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html>
+  <head> 
+    <title>Geometry Calculator</title>
+    <meta charset="UTF-8">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.5.0/math.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/numeric/1.2.6/numeric.min.js"></script>
+    <script src = "js/geometria.js" defer></script>
+    <link rel = "stylesheet" type = "text/css" href = "css/geometria.css">
+  </head>
+
+
+<body>
+  <nav id = "menu">
+    <button id = "boton-calcular" onclick = "cambiarCalcular()"> Calculate transformations </button>
+    <button id = "boton-clasificar" onclick = "cambiarClasificar()"> Classify rigid motions </button>
+  </nav>
+  <div id = "calcular">
+  <div>
+    <h1> Glide reflection across a plane </h1>
+    <div class = "inputs">Plane:
+      <input type = "text" id = "sp_x"><span>x + </span>
+      <input type = "text" id = "sp_y"><span>y + </span>
+      <input type = "text" id = "sp_z"><span>z = </span>
+      <input type = "text" id = "sp_p">
+    </div>
+    <div class = "inputs">Translation vector ((0, 0, 0) for just reflection): 
+      <input type = "text" id = "sp_vx">, 
+      <input type = "text" id = "sp_vy">, 
+      <input type = "text" id = "sp_vz"> 
+    </div>
+
+    <br>
+
+    <button onclick = "simetriaPlano()" > Calculate </button>
+
+    <div id = "sp_out" class = "out">
+      <div class = "matriz"><span class = "operacion"> f(x, y, z) = </span> ( <table id = "sp_indep" class = "tabla_matriz"></table> ) <span class = "operacion">+</span> ( <table id = "sp_matriz" class = "tabla_matriz"></table>)
+      (<table class = "tabla_matriz"> <tr><td>x</td></tr> <tr><td>y</td></tr> <tr><td>z</td></tr> </table>)
+      </div> 
+    </div>
+
+  </div>
+
+  <div>
+    <h1> Screw motion </h1>
+    <div class = "inputs">
+      <p> Line: </p>
+      <p> x = <input type = "text" id = "mh_px">   +  <input type = "text" id = "mh_rx">t</p>
+      <p> y = <input type = "text" id = "mh_py">   +  <input type = "text" id = "mh_ry">t</p>
+      <p> z = <input type = "text" id = "mh_pz">   +  <input type = "text" id = "mh_rz">t</p>
+      <p> Angle (degrees): <input type = "text" id = "mh_an">° </p>
+      <p> Orientation (+/-): <input type = "text" id = "mh_sen">v </p>
+    </div>
+    <div class = "inputs">Translation vector ((0, 0, 0) for just rotation): 
+      <input type = "text" id = "mh_vx">, 
+      <input type = "text" id = "mh_vy">, 
+      <input type = "text" id = "mh_vz"> 
+    </div>
+
+    <br>
+
+    <button onclick = "movimientoHelicoidal()" > Calculate </button>
+
+    <div id = "mh_out" class = "out">
+      <div class = "matriz"><span class = "operacion"> f(x, y, z) = </span> ( <table id = "mh_indep" class = "tabla_matriz"></table> ) <span class = "operacion">+</span> ( <table id = "mh_matriz" class = "tabla_matriz"></table>)
+      (<table class = "tabla_matriz"> <tr><td>x</td></tr> <tr><td>y</td></tr> <tr><td>z</td></tr> </table>)
+      </div> 
+    </div>
+
+  </div>
+
+  <div>
+    <h1> Rotational symmetry </h1>
+    <div class = "inputs">
+      <p> Direction vector of the line: 
+        <input type = "text" id = "sr_rx">, 
+        <input type = "text" id = "sr_ry">, 
+        <input type = "text" id = "sr_rz"> 
+      </p>
+      <p> Intersection point of the line and perpendicular plane: 
+        <input type = "text" id = "sr_px">, 
+        <input type = "text" id = "sr_py">, 
+        <input type = "text" id = "sr_pz"> 
+      </p>
+      <p> Angle (degrees): <input type = "text" id = "sr_an">° </p>
+      <p> Orientation (+/-): <input type = "text" id = "sr_sen">v </p>
+    </div>
+
+    <br>
+
+    <button onclick = "simetriaRotatoria()" > Calculate </button>
+
+    <div id = "sr_out" class = "out">
+      <div class = "matriz"><span class = "operacion"> f(x, y, z) = </span> ( <table id = "sr_indep" class = "tabla_matriz"></table> ) <span class = "operacion">+</span> ( <table id = "sr_matriz" class = "tabla_matriz"></table>)
+      (<table class = "tabla_matriz"> <tr><td>x</td></tr> <tr><td>y</td></tr> <tr><td>z</td></tr> </table>)
+      </div> 
+    </div>
+
+  </div>
+  </div>
+
+  <div id = "clasificar">
+    <h1> Classify rigid motions </h1>
+    <div>
+      <div class = "matriz"><span class = "operacion"> f(x, y, z) = </span> ( 
+      <table class = "tabla_matriz">
+        <tr> <td> <input id = "cl_o1"> </td> </tr>
+        <tr> <td> <input id = "cl_o2"> </td> </tr>
+        <tr> <td> <input id = "cl_o3"> </td> </tr>
+      </table> ) <span class = "operacion">+</span> ( 
+        <table id = "cl_matriz" class = "tabla_matriz">
+          <tr>
+            <td> <input id = "m11"> </td>
+            <td> <input id = "m12"> </td>
+            <td> <input id = "m13"> </td>
+          </tr>
+          <tr>
+            <td> <input id = "m21"> </td>
+            <td> <input id = "m22"> </td>
+            <td> <input id = "m23"> </td>
+          </tr>
+          <tr>
+            <td> <input id = "m31"> </td>
+            <td> <input id = "m32"> </td>
+            <td> <input id = "m33"> </td>
+          </tr>
+        </table>)(<table class = "tabla_matriz"> <tr><td>x</td></tr> <tr><td>y</td></tr> <tr><td>z</td></tr> </table>)
+      </div> 
+    </div>
+
+    <button onclick = "clasificarMovimiento()"> Classify </button>
+
+    <div id = "cl_out"></div>
+    </div>
+
+  
+
+</body>
+</html>
